@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flight Operations Dashboard — Home</title>
+  <meta name="description" content="Modular front-end demo for aviation operations: maps, live weather, fuel logistics, mission management, checklists and hours analytics." />
+  <link rel="stylesheet" href="src/styles.css" />
+
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <div class="brand-panel panel">
+      <div class="brand">
+        <span aria-hidden="true" style="font-size:1.6rem">🚁</span>
+        <div>
+          <div class="title">Flight Operations Dashboard</div>
+          <div class="sub">Portfolio demo for aviation companies</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-sm" aria-pressed="false" title="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="container nav-row">
+    <a href="index.html" class="active">Home</a>
+    <a href="weather.html">Weather</a>
+    <a href="fuel.html">Fuel</a>
+    <a href="missions.html">Missions</a>
+    <a href="checklists.html">Checklists</a>
+    <a href="hours.html">Hours</a>
+  </div>
+</nav>
+
+  </header>
+
+  <!-- Main -->
+  <main id="main">
+    <!-- Hero -->
+    <section class="panel" aria-label="Intro">
+      <h1 style="margin-top:6px">Aviation Operations</h1>
+      <p style="max-width:72ch">
+        This site shows the kind of front-end solutions I can build for an aviation operator. It is modular, fast and simple to extend. 
+      </p>
+      <div class="row" style="margin-top:10px">
+        <a class="btn" href="weather.html">See live map & weather</a>
+        <a class="btn" href="fuel.html">Manage fuel depots</a>
+        <a class="btn" href="missions.html">Open mission board</a>
+      </div>
+    </section>
+
+    <!-- Value props -->
+    <section class="panel" aria-label="What I deliver">
+      <h2>What I deliver</h2>
+      <div class="kpi" style="grid-template-columns:repeat(3,minmax(220px,1fr))">
+        <div class="kcard">
+          <div class="klabel">Interactive maps & live weather</div>
+          <ul style="margin:8px 0 0 18px">
+            <li>Click to probe coordinates and weather</li>
+            <li>Search by place with geocoding</li>
+            <li>Knots or km/h wind units</li>
+          </ul>
+        </div>
+        <div class="kcard">
+          <div class="klabel">Fuel logistics & traceability</div>
+          <ul style="margin:8px 0 0 18px">
+            <li>Add depots at GPS or clicked point</li>
+            <li>Deposit and withdraw with running totals</li>
+            <li>Table view and quick exports</li>
+          </ul>
+        </div>
+        <div class="kcard">
+          <div class="klabel">Mission management</div>
+          <ul style="margin:8px 0 0 18px">
+            <li>Status and priority control</li>
+            <li>Crew assignment and timing</li>
+            <li>Search and filters</li>
+          </ul>
+        </div>
+        <div class="kcard">
+          <div class="klabel">Safety checklists</div>
+          <ul style="margin:8px 0 0 18px">
+            <li>Emergency and standard lists</li>
+            <li>Print to PDF or export notes</li>
+            <li>Clean layout for cockpit and ground</li>
+          </ul>
+        </div>
+        <div class="kcard">
+          <div class="klabel">Activity & hours analytics</div>
+          <ul style="margin:8px 0 0 18px">
+            <li>Charts for trends and workload</li>
+            <li>Day and month breakdowns</li>
+            <li>Ready for CSV or API inputs</li>
+          </ul>
+        </div>
+        <div class="kcard">
+          <div class="klabel">Operator ready UX</div>
+          <ul style="margin:8px 0 0 18px">
+            <li>Responsive layout</li>
+            <li>Light and dark themes</li>
+            <li>EN/NO language switch ready</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech & approach -->
+    <section class="panel" aria-label="How it is built">
+      <h2>How it is built</h2>
+      <ul style="margin-left:18px">
+        <li>Clean separation: HTML for structure, CSS for design, JavaScript for logic</li>
+        <li>Maps with open tiles, weather from open APIs</li>
+        <li>Local demo data for fast testing plus hooks to connect REST or Firebase later</li>
+        <li>Role ready: admin actions gated on the client now, easy to wire to real auth</li>
+        <li>Accessible by default with semantic markup and keyboard focus</li>
+      </ul>
+    </section>
+
+    <!-- Quick preview KPIs (optional placeholders) -->
+    <section class="panel" aria-label="Preview KPIs">
+      <h2>Preview KPIs</h2>
+      <div class="kpi">
+        <div class="kcard"><div class="klabel">Active missions</div><div id="kpi-active" class="kval">—</div></div>
+        <div class="kcard"><div class="klabel">Standby aircraft</div><div id="kpi-standby" class="kval">2</div></div>
+        <div class="kcard"><div class="klabel">Total fuel (L)</div><div id="kpi-fuel" class="kval">—</div></div>
+      </div>
+      <p class="klabel" style="margin-top:8px">Numbers update when you start using the demo pages</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p id="footer-text">
+      This project was coded with ❤️ by 
+      <a id="footer-link-name" href="https://portfolio-codedbystella.netlify.app/" target="_blank">Stella Marrali</a>,
+      is open-sourced on
+      <a id="footer-link-github" href="https://github.com/coded-by-stella" target="_blank">GitHub</a>
+      and hosted on
+      <a id="footer-link-host" href="https://aviation-ops-website-coded-by-stella.netlify.app/" target="_blank">Netlify</a>.
+    </p>
+  </footer>
+
+  <script src="src/index.js" defer></script>
+
+
+</body>
+</html>

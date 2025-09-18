@@ -1,0 +1,235 @@
+/* =====================================
+   Flight Ops — Minimal Styles (clean v2)
+   Light/Dark via [data-theme] on <html>
+   ===================================== */
+
+/* --- Design tokens (light) --- */
+:root{
+  /* brand */
+  --brand: #008eca;
+  --brand-hover: #000000;
+
+  /* page background (light): white -> pastel brand */
+  --bg-angle: 180deg;
+  --bg1: #ffffff;
+  --bg2: #d9f4ff;
+
+  /* text & surfaces */
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --panel: #ffffff;
+  --panel-border: #008eca;
+
+  /* layout */
+  --radius-lg: 16px;
+  --shadow-lg: 0 14px 36px rgba(0,0,0,.10);
+
+  /* typography */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Heebo, sans-serif;
+  --font-head: Oswald, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --- Design tokens (dark) --- */
+html[data-theme="dark"]{
+  /* page background (dark): same as footer gradient */
+  --bg-angle: 90deg;
+  --bg1: #008eca;
+  --bg2: #000000;
+
+  --ink: #eaf1ff;
+  --muted: #a8b3cc;
+  --panel: #0f1a2d;
+  --panel-border: #008eca;
+
+  color-scheme: dark;
+}
+
+/* --- Reset & base --- */
+*{ box-sizing:border-box }
+html, body{ height:100% }
+body{
+  margin:0;
+  font-family: var(--font-body);
+  line-height:1.55;
+  color: var(--ink);
+  background: transparent;
+  position: relative;
+}
+
+/* animated diagonal background for both light and dark */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  background-size: 300% 300%;
+  animation: bg-pan 24s ease-in-out infinite alternate;
+}
+
+/* smooth diagonal pan */
+@keyframes bg-pan{
+  0%   { background-position: 0%   0%;   }
+  50%  { background-position: 50%  50%;  }
+  100% { background-position: 100% 100%; }
+}
+
+/* accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  body::before{ animation: none; background-size: 100% 100%; }
+}
+
+h1, h2, h3{
+  font-family: var(--font-head);
+  margin: 0 0 6px 0;
+  letter-spacing:.2px;
+}
+h1{ font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem) }
+h2{ font-size: clamp(1.25rem, 1.05rem + .8vw, 1.6rem) }
+p{ margin:0 }
+
+/* regular links (exclude buttons) */
+a:not(.btn){ color: var(--brand); text-underline-offset:3px }
+a:not(.btn):hover{ color: var(--brand-hover) }
+
+/* --- Utilities --- */
+.row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+.skip-link{
+  position:absolute; left:-9999px; top:0;
+  background:#000; color:#fff; padding:8px 12px; border-radius:8px;
+}
+.skip-link:focus{ left:12px; z-index:1000 }
+
+/* --- Layout --- */
+main{
+  max-width: 1200px;
+  margin: 18px auto;
+  padding: 0 16px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+/* layout container */
+.container{ max-width:1200px; margin:0 auto; padding:0 16px }
+
+
+/* Header brand sizes */
+.brand .title{
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 1.1rem + 2.6vw, 2.6rem); /* bigger than sub */
+  line-height: 1.05;
+  letter-spacing: .3px;
+}
+.brand .sub{
+  font-size: clamp(.9rem, .85rem + .2vw, 1rem);     /* smaller subtitle */
+  color: var(--muted);
+  line-height: 1.2;
+}
+.brand .title + .sub{ margin-top: 2px; } /* tiny spacing between title and sub */
+
+
+/* --- Nav  --- */
+nav a{
+  text-decoration:none;
+  color: var(--ink);
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid transparent;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+nav a.active,
+nav a:hover{
+  border-color: var(--panel-border);
+  background: rgba(255,255,255,.9);
+  color: #000; 
+}
+
+/* Dark theme overrides */
+html[data-theme="dark"] nav a{
+  color: #eaf1ff;
+}
+html[data-theme="dark"] nav a.active,
+html[data-theme="dark"] nav a:hover{
+  background: rgba(0,0,0,.45);
+  color: #fff; 
+  border-color: var(--panel-border);
+}
+
+/* Keyboard focus */
+nav a:focus-visible{
+  outline:2px solid var(--panel-border);
+  outline-offset:2px;
+}
+
+
+/* --- Buttons --- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  min-height:44px; padding:10px 16px;
+  background: var(--brand);
+  color:#fff;
+  border:1.5px solid var(--brand);
+  border-radius:14px;
+  cursor:pointer;
+  transition: transform .06s ease, box-shadow .25s ease, background .18s ease, border-color .18s ease;
+}
+.btn:hover{ background: var(--brand-hover); border-color: var(--brand-hover); box-shadow: 0 10px 24px rgba(0,0,0,.14) }
+.btn:active{ transform: translateY(1px) }
+.btn.btn-sm{ min-height:34px; padding:6px 10px; font-size:.9rem }
+
+/* Anchor Buttons */
+a.btn{ color:#fff; text-decoration:none }
+a.btn:hover, a.btn:focus{ color:#fff }
+.btn:focus-visible{ outline:2px solid var(--panel-border); outline-offset:2px }
+
+/* --- Panels --- */
+.panel{
+  background: var(--panel);
+  border:1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding:16px;
+}
+
+/* --- KPI grid (home) --- */
+.kpi{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(220px,1fr));
+  gap:12px;
+}
+.kcard{
+  padding:14px 16px;
+  border:1px solid var(--panel-border);
+  border-radius: 14px;
+  background: #ffffffcc;
+}
+html[data-theme="dark"] .kcard{ background: #0f1a2dcc }
+.klabel{ font-size:.95rem; color: var(--muted); font-weight:600 }
+.kval{ font-weight:800; font-size:1.25rem }
+
+/* --- Footer --- */
+footer{
+  text-align:center;
+  padding:12px 8px;
+  font-size:14px;
+  font-weight:500;
+  color:#fff;
+  background: linear-gradient(90deg, #008eca, #000000);
+  border-top-left-radius:8px; border-top-right-radius:8px;
+}
+footer a{ color:#fff; text-decoration: underline; text-underline-offset:3px }
+footer a:hover{ opacity:.9 }
+
+/* --- Responsive --- */
+@media (max-width: 900px){
+  .kpi{ grid-template-columns: repeat(2, minmax(160px,1fr)); }
+}
+@media (max-width: 640px){
+  .kpi{ grid-template-columns: 1fr; }
+}
+@media (max-width: 640px){
+  .brand .title{ font-size: 1.6rem; }
+}
+
